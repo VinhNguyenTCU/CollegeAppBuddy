@@ -41,4 +41,8 @@ jobs:
         run: npm test
 
       - name: Build applications
+<<<<<<< HEAD
         run: npm run build
+=======
+        run: npm run build
+>>>>>>> 5c1d42c746dfdf8563dc21afb806418d4914420f
