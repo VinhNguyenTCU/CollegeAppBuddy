@@ -144,12 +144,12 @@ Individual financial aid awards are treated separately.
 Generate a month-by-month preparation plan based on the student's
 grade level, academic profile, target universities, and identified gaps.
 
-| Grade | Primary Focus |
-|-------|---------------|
-| 9 | Academic foundations and extracurricular exploration |
-| 10 | Academic development and interest exploration |
-| 11 | Standardized testing and university research |
-| 12 | Applications, financial aid, and enrollment decisions |
+| Grade | Primary Focus                                         |
+| ----- | ----------------------------------------------------- |
+| 9     | Academic foundations and extracurricular exploration  |
+| 10    | Academic development and interest exploration         |
+| 11    | Standardized testing and university research          |
+| 12    | Applications, financial aid, and enrollment decisions |
 
 Plans can adapt when students update their scores, budgets, or
 university preferences.
@@ -231,36 +231,36 @@ CollegeAppBuddy does not:
 
 ### Frontend
 
-| Technology | Purpose |
-|------------|---------|
-| React | Component-based user interface |
-| TypeScript | Static typing and type safety |
-| Vite | Development server and production builds |
-| TanStack Router | Type-safe client-side routing |
-| TanStack Query | Server-state management and caching |
-| Tailwind CSS | Styling and responsive design |
+| Technology      | Purpose                                  |
+| --------------- | ---------------------------------------- |
+| React           | Component-based user interface           |
+| TypeScript      | Static typing and type safety            |
+| Vite            | Development server and production builds |
+| TanStack Router | Type-safe client-side routing            |
+| TanStack Query  | Server-state management and caching      |
+| Tailwind CSS    | Styling and responsive design            |
 
 ### Backend
 
-| Technology | Purpose |
-|------------|---------|
-| Node.js | JavaScript runtime |
-| TypeScript | Type-safe application development |
-| NestJS | Modular backend framework |
-| PostgreSQL | Relational data storage |
-| Drizzle ORM | Type-safe database access and migrations |
-| Redis | Caching and background job infrastructure |
-| BullMQ | Background jobs, scheduling, and reminders |
+| Technology  | Purpose                                    |
+| ----------- | ------------------------------------------ |
+| Node.js     | JavaScript runtime                         |
+| TypeScript  | Type-safe application development          |
+| NestJS      | Modular backend framework                  |
+| PostgreSQL  | Relational data storage                    |
+| Drizzle ORM | Type-safe database access and migrations   |
+| Redis       | Caching and background job infrastructure  |
+| BullMQ      | Background jobs, scheduling, and reminders |
 
 ### Development and Testing
 
-| Technology | Purpose |
-|------------|---------|
+| Technology     | Purpose                        |
+| -------------- | ------------------------------ |
 | npm Workspaces | Monorepo dependency management |
-| GitHub Actions | Continuous integration |
-| Vitest | Unit testing |
-| Testcontainers | Integration testing |
-| Playwright | End-to-end testing |
+| GitHub Actions | Continuous integration         |
+| Vitest         | Unit testing                   |
+| Testcontainers | Integration testing            |
+| Playwright     | End-to-end testing             |
 
 The technology stack represents the planned architecture.
 Individual components will be introduced incrementally.
@@ -318,17 +318,17 @@ flowchart TD
 
 ### Backend Modules
 
-| Module | Responsibility |
-|--------|----------------|
-| Authentication | User identity and access control |
-| Profiles | Academic and financial student information |
-| Colleges | University information and search |
-| Financial Aid | Cost analysis and funding gaps |
-| Recommendations | Academic fit and university classification |
-| Planning | Personalized preparation roadmaps |
-| Deadlines | Application and scholarship deadlines |
-| Notifications | Scheduled reminders |
-| Data Ingestion | University data collection and verification |
+| Module          | Responsibility                              |
+| --------------- | ------------------------------------------- |
+| Authentication  | User identity and access control            |
+| Profiles        | Academic and financial student information  |
+| Colleges        | University information and search           |
+| Financial Aid   | Cost analysis and funding gaps              |
+| Recommendations | Academic fit and university classification  |
+| Planning        | Personalized preparation roadmaps           |
+| Deadlines       | Application and scholarship deadlines       |
+| Notifications   | Scheduled reminders                         |
+| Data Ingestion  | University data collection and verification |
 
 ### Data Flow
 
@@ -360,13 +360,13 @@ flowchart TD
 CollegeAppBuddy plans to combine structured government datasets,
 institutional reports, and official university websites.
 
-| Source | Information |
-|--------|-------------|
-| [College Scorecard](https://collegescorecard.ed.gov/) | Institutional costs, graduation rates, and outcomes |
-| [IPEDS](https://nces.ed.gov/ipeds/) | Institutional characteristics and enrollment statistics |
-| [Common Data Set](https://commondataset.org/) | Admission statistics, testing ranges, and financial aid |
-| University admission websites | Application requirements and deadlines |
-| University financial aid websites | International student aid and scholarship policies |
+| Source                                                | Information                                             |
+| ----------------------------------------------------- | ------------------------------------------------------- |
+| [College Scorecard](https://collegescorecard.ed.gov/) | Institutional costs, graduation rates, and outcomes     |
+| [IPEDS](https://nces.ed.gov/ipeds/)                   | Institutional characteristics and enrollment statistics |
+| [Common Data Set](https://commondataset.org/)         | Admission statistics, testing ranges, and financial aid |
+| University admission websites                         | Application requirements and deadlines                  |
+| University financial aid websites                     | International student aid and scholarship policies      |
 
 ### Data Verification
 
@@ -467,16 +467,16 @@ Copy-Item backend/.env.example backend/.env
 
 ### Frontend Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
+| Variable            | Description     | Default                 |
+| ------------------- | --------------- | ----------------------- |
 | `VITE_API_BASE_URL` | Backend API URL | `http://localhost:3000` |
 
 ### Backend Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `NODE_ENV` | Application environment | `development` |
-| `PORT` | Backend server port | `3000` |
+| Variable       | Description             | Default                 |
+| -------------- | ----------------------- | ----------------------- |
+| `NODE_ENV`     | Application environment | `development`           |
+| `PORT`         | Backend server port     | `3000`                  |
 | `FRONTEND_URL` | Allowed frontend origin | `http://localhost:5173` |
 
 Keep local environment files and credentials out of version control.
@@ -502,26 +502,26 @@ npm run dev:backend
 
 ### 5. Access the Application
 
-| Service | Local URL |
-|---------|-----------|
+| Service  | Local URL             |
+| -------- | --------------------- |
 | Frontend | http://localhost:5173 |
-| Backend | http://localhost:3000 |
+| Backend  | http://localhost:3000 |
 
 ## Available Scripts
 
 Run these commands from the repository root.
 
-| Command | Description |
-|---------|-------------|
-| `npm install` | Install workspace dependencies |
-| `npm ci` | Perform a clean installation using the lockfile |
-| `npm run dev:frontend` | Start the frontend development server |
-| `npm run dev:backend` | Start the backend development server |
-| `npm run build` | Build all workspaces |
-| `npm run lint` | Run workspace linting |
-| `npm run format` | Format project files |
-| `npm run format:check` | Check code formatting |
-| `npm test` | Run available workspace tests |
+| Command                | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `npm install`          | Install workspace dependencies                  |
+| `npm ci`               | Perform a clean installation using the lockfile |
+| `npm run dev:frontend` | Start the frontend development server           |
+| `npm run dev:backend`  | Start the backend development server            |
+| `npm run build`        | Build all workspaces                            |
+| `npm run lint`         | Run workspace linting                           |
+| `npm run format`       | Format project files                            |
+| `npm run format:check` | Check code formatting                           |
+| `npm test`             | Run available workspace tests                   |
 
 ### Installing Workspace Dependencies
 
