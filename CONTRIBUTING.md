@@ -30,16 +30,16 @@ Use lowercase, hyphen-separated branch names following this convention:
 <type>/<short-description>
 ```
 
-| Type | Purpose |
-|------|---------|
-| `feat` | New functionality |
-| `fix` | Bug fixes |
-| `refactor` | Code restructuring |
-| `docs` | Documentation |
-| `test` | Test additions or updates |
-| `chore` | Maintenance and configuration |
-| `ci` | CI/CD changes |
-| `perf` | Performance improvements |
+| Type       | Purpose                       |
+| ---------- | ----------------------------- |
+| `feat`     | New functionality             |
+| `fix`      | Bug fixes                     |
+| `refactor` | Code restructuring            |
+| `docs`     | Documentation                 |
+| `test`     | Test additions or updates     |
+| `chore`    | Maintenance and configuration |
+| `ci`       | CI/CD changes                 |
+| `perf`     | Performance improvements      |
 
 Examples:
 
