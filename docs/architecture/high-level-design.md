@@ -47,4 +47,3 @@ flowchart LR
 4. **Plan generation.** The planner uses saved schools' deadlines and profile
    gaps to generate tasks. On regeneration, it reconciles only untouched
    suggestions, preserving tasks the user created or edited.
-

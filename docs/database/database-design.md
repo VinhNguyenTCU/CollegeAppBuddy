@@ -11,7 +11,7 @@
 
 ```mermaid
 erDiagram
-    schools ||--o{ school_facts : "unitid"
+    schools ||--o| school_facts : "unitid"
     users ||--o{ saved_schools : "user_id"
     schools ||--o{ saved_schools : "unitid"
     users ||--o{ plan_tasks : "user_id"
@@ -88,9 +88,11 @@ erDiagram
 ## Tables
 
 ### schools
+
 257-school catalog from `schools.csv`. Primary key `unitid` (IPEDS). Columns: `school_name`, `institution_type`, `state`, `ranking_rank`, `ranking_list_position`.
 
 ### school_facts
+
 One row per school (hybrid wide + JSONB), ingested from `school_facts.csv` (257 × 18 fact types = 4,626 rows) by Tran's importer: pivot 18 fact rows into one wide row + `facts_detail`.
 
 Wide columns (nullable; NULL = not published): `total_cost_usd`, `international_aid_average_usd`, `international_aid_recipient_count`, `ielts_minimum`, `ielts_recommended`, `sat_low/high`, `sat_ebrw_low/high`, `sat_math_low/high`, `act_low/high`, `acceptance_rate`, `gpa_average`, `gpa_scale`, `application_deadline`, `financial_aid_deadline`, `scholarship_deadline`.
@@ -98,12 +100,15 @@ Wide columns (nullable; NULL = not published): `total_cost_usd`, `international_
 `facts_detail` JSONB: per fact type — `value_text`, `source_url`, `source_section`, `data_year`, `notes`, `conditions`, `applicable_term`, `applicant_group`, `extraction_method`, `checked_at`, `status`. Includes the text facts: aid policy, merit policy, IELTS waiver, test policy, special conditions, GPA distribution bands.
 
 ### users
+
 One account, one profile. `id` UUID primary key, `email` unique constraint, `password_hash`. Nullable profile columns (filled in gradually): `grade`, `gpa`, `ielts`, `sat_total`, `sat_ebrw`, `sat_math`, `act`, `budget_usd_per_year`, `needs_aid`, `target_term`. `created_at`, `updated_at`.
 
 ### saved_schools
+
 Many-to-many junction table between `users` and `schools`. Composite primary key (`user_id`, `unitid`). `status` (considering / applying / submitted), `note`, `created_at`.
 
 ### plan_tasks
+
 Monthly plan + deadline tracker. `id` UUID primary key, foreign key `user_id`, nullable foreign key `unitid` (general tasks not tied to a school). `title`, `due_date`, `status`, `source` (`engine_suggested` / `user_created`), `edited_by_user` boolean, `created_at`. Engine re-runs only update `engine_suggested` tasks the user has not edited.
 
 ## Indexes and constraints
