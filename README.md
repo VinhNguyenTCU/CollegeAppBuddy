@@ -3,11 +3,8 @@
 A Vietnamese-first college application planning and tracking platform
 for students applying to U.S. universities and their families.
 
-CollegeAppBuddy helps students understand their academic readiness,
-evaluate affordability, identify suitable universities, and follow a
-personalized roadmap throughout their college application journey.
-
-> **Project Status:** Early Development
+> **Early development** — The React frontend and NestJS backend are starter
+> applications. The features and architecture below describe the planned product.
 
 ## Table of Contents
 
@@ -21,30 +18,20 @@ personalized roadmap throughout their college application journey.
 - [Repository Structure](#repository-structure)
 - [Getting Started](#getting-started)
 - [Available Scripts](#available-scripts)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
+- [Contributing](./CONTRIBUTING.md)
 - [Team](#team)
 
 ## Overview
 
-Applying to U.S. universities is a multi-year process involving academic
-preparation, standardized testing, extracurricular activities, financial
-planning, and application deadlines.
+CollegeAppBuddy is designed for Vietnamese students in grades 9–12
+and their parents. **A student and parent share one account with one
+student profile.** Both use the same login to update the profile, manage
+saved schools, and track application tasks.
 
-CollegeAppBuddy aims to bring these responsibilities into a single
-platform designed specifically for Vietnamese students in grades 9–12
-and their parents.
+The platform helps families answer two questions:
 
-The platform is designed to answer two fundamental questions:
-
-- Given a student's academic profile and family budget, which
-  universities should remain on their application list?
-- What personalized milestones should the student complete between
-  now and their application deadlines?
-
-By combining verified university data, deterministic calculation
-algorithms, and personalized planning, CollegeAppBuddy helps families
-make informed application decisions.
+- Which universities fit the student's academic profile and family budget?
+- What should the student work on before each application deadline?
 
 ## Problem Statement
 
@@ -69,120 +56,49 @@ analysis, and continuous progress tracking.
 
 ## Core Features
 
-The following features are planned as part of the product roadmap.
+### Shared Student Profile
 
-### Student Profile
+Families can fill in the profile gradually, adding the student's grade,
+GPA on a 4.0 scale, IELTS score, SAT total and section scores, ACT score,
+and target enrollment term. They can also record their annual budget in
+USD and whether they need financial aid.
 
-Students can build and maintain an academic and financial profile
-containing:
+### University Search and Shortlist
 
-- Current grade level
-- GPA and original grading scale
-- Current and target IELTS scores
-- Current and target SAT scores
-- Extracurricular activities
-- Intended major
-- Annual family budget
-- Target universities
+Search a planned catalog of 257 U.S. universities by name, institution
+type, state, total cost, acceptance rate, and application deadline.
+Review each school's requirements, aid policies, and sources. Save schools
+with notes and track each application as `considering`, `applying`, or
+`submitted`.
 
-### University Discovery and Comparison
+### Gap Analysis and Affordability
 
-- Explore a planned catalog of 150 U.S. universities.
-- Search and filter universities by academic and financial criteria.
-- Compare up to three universities side by side.
-- Review admission requirements and standardized test score ranges.
-- Examine international financial aid and scholarship policies.
-- Access original data sources and verification information.
+Each request compares the saved profile with current school data and
+returns only schools matching the selected filters. Results include
+academic, English proficiency, testing, and financial signals, along with
+missing facts and a label of `reach`, `match`, `safety`, or `insufficient_data`.
+The system calculates results on demand and does not store them.
 
-### Academic Gap Analysis
+Academic fit and affordability are evaluated separately. A school cannot
+qualify as a safety while affordability remains unresolved. Published
+average aid provides historical context and never determines a family's
+personal net cost.
 
-Compare a student's current profile against university-specific
-academic requirements and historical admission statistics.
+### Application Tasks and Deadlines
 
-The analysis identifies:
+The planner suggests tasks based on saved schools' deadlines and gaps in
+the student's profile. Families can add tasks, edit due dates, and track
+progress. Regenerating the plan updates or removes only untouched
+suggestions. Tasks created or edited by either family member are preserved.
 
-- Academic strengths and weaknesses
-- English language proficiency gaps
-- Standardized testing gaps
-- Missing application requirements
-- Areas requiring additional preparation
+Email reminders are planned as a separate background service.
 
-### College Recommendations
+### Vietnamese Explanations
 
-Generate a personalized university list using:
-
-- Academic readiness
-- Admission requirements
-- Family budget
-- International financial aid availability
-- Scholarship eligibility
-
-Recommendations are organized into reach, match, and safety categories
-with explanations for each classification.
-
-Academic fit and financial affordability are evaluated independently.
-A university cannot be classified as a safety school when its financial
-requirements remain unresolved.
-
-### Financial Planning
-
-Help families understand the financial implications of attending
-each university.
-
-- Estimated annual cost of attendance
-- Family budget comparison
-- Remaining funding gap
-- Confirmed financial aid
-- International student aid eligibility
-- Scholarship opportunities
-
-Published financial aid averages are presented as historical context.
-Individual financial aid awards are treated separately.
-
-### Personalized Application Roadmap
-
-Generate a month-by-month preparation plan based on the student's
-grade level, academic profile, target universities, and identified gaps.
-
-| Grade | Primary Focus                                         |
-| ----- | ----------------------------------------------------- |
-| 9     | Academic foundations and extracurricular exploration  |
-| 10    | Academic development and interest exploration         |
-| 11    | Standardized testing and university research          |
-| 12    | Applications, financial aid, and enrollment decisions |
-
-Plans can adapt when students update their scores, budgets, or
-university preferences.
-
-### Deadline Tracking and Notifications
-
-- Application deadlines
-- Financial aid deadlines
-- Scholarship deadlines
-- Personalized preparation milestones
-- Email reminders
-- Task completion tracking
-
-### Parent Dashboard
-
-Provide parents with visibility into student-approved information.
-
-- Application progress
-- Upcoming deadlines
-- Completed milestones
-- Estimated education costs
-- Remaining funding gaps
-
-Students control which information is shared with their parents.
-
-### AI-Assisted Explanations
-
-Use a large language model to explain verified information and
-calculation results in accessible Vietnamese while preserving
-important English admission terminology.
-
-AI-generated explanations will reference underlying data sources
-and undergo automated numerical validation.
+Families can request a Vietnamese explanation of a school's results.
+The language model explains existing signals and cites the underlying
+sources. The backend checks numbers and citations before returning the
+text. Families can still run gap analysis when the model is unavailable.
 
 ## Design Principles
 
@@ -193,8 +109,8 @@ verification status, and applicable conditions.
 
 ### Explainable Recommendations
 
-Students should understand why a university is recommended,
-flagged for further review, or excluded from their shortlist.
+Families should be able to see which facts support each school's
+classification and which missing facts limit the analysis.
 
 ### Financial Realism
 
@@ -267,93 +183,28 @@ Individual components will be introduced incrementally.
 
 ## System Architecture
 
-CollegeAppBuddy follows a modular monolith architecture.
-
-The backend is organized into domain-specific modules within a
-single deployable application. This approach supports clear
-responsibility boundaries while keeping infrastructure manageable
-for a small development team.
+The planned backend is a NestJS modular monolith. The React application
+calls the HTTP/JSON API under `/api/v1`. Registration and login establish
+a session using an HttpOnly cookie. The session identifies the shared
+account for profile, shortlist, and task requests.
 
 ```mermaid
-flowchart TD
-    Student["Student"]
-    Parent["Parent"]
-
-    Student --> Web
-    Parent --> Web
-
-    Web["React Web Application"]
-
-    Web -->|HTTP / JSON| API
-
-    subgraph Backend["NestJS Backend"]
-        API["API Controllers"]
-        Profile["Student Profiles"]
-        College["University Catalog"]
-        Analysis["Gap Analysis and Recommendations"]
-        Planning["Plans and Deadlines"]
-        Notification["Notifications"]
-
-        API --> Profile
-        API --> College
-        API --> Analysis
-        API --> Planning
-        Planning --> Notification
-    end
-
-    Profile --> DB
-    College --> DB
-    Analysis --> DB
-    Planning --> DB
-
-    DB[("PostgreSQL")]
-
-    Notification --> Queue["BullMQ"]
-    Queue --> Redis[("Redis")]
-    Queue --> Worker["Background Workers"]
-    Worker --> Email["Email Service"]
-
-    Analysis --> AI["AI Explanation Layer"]
+flowchart LR
+    Family["Student and parent · one shared account"] --> Web["React web app"]
+    Web -->|HTTP/JSON| API["NestJS API"]
+    API -->|Drizzle ORM| DB[(PostgreSQL)]
+    Import["University data import"] --> DB
+    API -->|Optional explanation| Model["Language model"]
+    API -.->|Planned reminders| Queue["BullMQ on Redis"]
+    Queue --> Worker["Reminder worker"]
+    Worker --> Email["Email service"]
 ```
 
-### Backend Modules
+See the design documents for details:
 
-| Module          | Responsibility                              |
-| --------------- | ------------------------------------------- |
-| Authentication  | User identity and access control            |
-| Profiles        | Academic and financial student information  |
-| Colleges        | University information and search           |
-| Financial Aid   | Cost analysis and funding gaps              |
-| Recommendations | Academic fit and university classification  |
-| Planning        | Personalized preparation roadmaps           |
-| Deadlines       | Application and scholarship deadlines       |
-| Notifications   | Scheduled reminders                         |
-| Data Ingestion  | University data collection and verification |
-
-### Data Flow
-
-```mermaid
-flowchart TD
-    A["Official University Data Sources"]
-    B["Data Ingestion"]
-    C["Validation and Manual Verification"]
-    D[("PostgreSQL")]
-    E["Student Profile"]
-    F["Calculation and Recommendation Engine"]
-    G["Personalized Results"]
-    H["Vietnamese AI Explanations"]
-    I["Student and Parent Dashboards"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> F
-    E --> F
-    F --> G
-    G --> H
-    G --> I
-    H --> I
-```
+- [High-level design](./docs/architecture/high-level-design.md) covers component responsibilities, data flows, and tradeoffs.
+- [API design](./docs/api/api-design.md) defines endpoints, authentication, and response formats.
+- [Database design](./docs/database/database-design.md) describes the schema, relationships, and import rules.
 
 ## Data Sources
 
@@ -370,7 +221,11 @@ institutional reports, and official university websites.
 
 ### Data Verification
 
-The initial catalog target is 150 U.S. universities.
+The importer joins `schools.csv` and `school_facts.csv` by IPEDS UNITID
+because different universities can share a name. Numeric and date columns
+support filtering and calculations. JSONB preserves policy text, sources,
+and conditions. When verification confirms that a school does not publish
+a fact, the corresponding column remains null and the UI shows “not published.”
 
 Each institution will undergo manual verification for critical
 information, including:
@@ -410,8 +265,10 @@ collegeappbuddy/
 │   ├── test/
 │   ├── .env.example
 │   └── package.json
-├── docs/                   # Project documentation
-├── AGENTS.md               # AI development guidelines
+├── docs/
+│   ├── api/                # HTTP API contract
+│   ├── architecture/       # High-level design
+│   └── database/           # Schema and import rules
 ├── CONTRIBUTING.md         # Contribution guidelines
 ├── README.md
 ├── package.json            # Workspace configuration
