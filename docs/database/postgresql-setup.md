@@ -54,7 +54,17 @@ takes precedence over the file. Check that it targets this project before migrat
 selects the PostgreSQL dialect, reads `src/db/schema.ts`, and writes migrations
 to `backend/drizzle/`. Run Drizzle commands with `-w backend` so these paths
 resolve from the backend workspace. The configuration is for the migration CLI.
-The NestJS application will need its own runtime database connection.
+
+At runtime, NestJS loads `DATABASE_URL` from the environment or `backend/.env`.
+Start PostgreSQL before running `npm run dev:backend`. The backend checks
+connectivity with `SELECT 1` during startup and closes its pool on shutdown.
+Apply migrations separately to create or update tables.
+
+For database access in a feature module, import
+[DatabaseModule](../../backend/src/db/database.module.ts) and inject
+[DatabaseService](../../backend/src/db/database.service.ts) into the feature
+service. Use `this.database.db.select().from(schools)` with the `schools`
+table from `schema.ts` and the injected service named `database`.
 
 ## 4. Review the schema
 
@@ -114,6 +124,9 @@ At the psql prompt, list the tables and inspect their keys and indexes.
 \q
 ```
 
-Expect all five tables from Step 4. The initial migration creates empty tables.
+Expect all five tables from Step 4. Run `npm run test:e2e -w backend` from
+the repository root to verify NestJS can query the migrated school catalog.
+The backend end-to-end tests require a running, migrated PostgreSQL database.
+The initial migration creates empty tables.
 Import schools before loading facts, joining by UNITID. To pause PostgreSQL
 while keeping the data, run `docker compose stop postgres`.
