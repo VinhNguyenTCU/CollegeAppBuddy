@@ -1,0 +1,590 @@
+{
+  "id": "3d37c263-af0a-4f3c-9934-f8ff2f360cce",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.plan_tasks": {
+      "name": "plan_tasks",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unitid": {
+          "name": "unitid",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "due_date": {
+          "name": "due_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'todo'"
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edited_by_user": {
+          "name": "edited_by_user",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "plan_tasks_user_id_users_id_fk": {
+          "name": "plan_tasks_user_id_users_id_fk",
+          "tableFrom": "plan_tasks",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "plan_tasks_unitid_schools_unitid_fk": {
+          "name": "plan_tasks_unitid_schools_unitid_fk",
+          "tableFrom": "plan_tasks",
+          "tableTo": "schools",
+          "columnsFrom": [
+            "unitid"
+          ],
+          "columnsTo": [
+            "unitid"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "task_status": {
+          "name": "task_status",
+          "value": "\"plan_tasks\".\"status\" in ('todo','doing','done')"
+        },
+        "task_source": {
+          "name": "task_source",
+          "value": "\"plan_tasks\".\"source\" in ('engine_suggested','user_created')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.saved_schools": {
+      "name": "saved_schools",
+      "schema": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unitid": {
+          "name": "unitid",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'considering'"
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "saved_schools_user_id_users_id_fk": {
+          "name": "saved_schools_user_id_users_id_fk",
+          "tableFrom": "saved_schools",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "saved_schools_unitid_schools_unitid_fk": {
+          "name": "saved_schools_unitid_schools_unitid_fk",
+          "tableFrom": "saved_schools",
+          "tableTo": "schools",
+          "columnsFrom": [
+            "unitid"
+          ],
+          "columnsTo": [
+            "unitid"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "saved_schools_user_id_unitid_pk": {
+          "name": "saved_schools_user_id_unitid_pk",
+          "columns": [
+            "user_id",
+            "unitid"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "saved_status": {
+          "name": "saved_status",
+          "value": "\"saved_schools\".\"status\" in ('considering','applying','submitted')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.school_facts": {
+      "name": "school_facts",
+      "schema": "",
+      "columns": {
+        "unitid": {
+          "name": "unitid",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "total_cost_usd": {
+          "name": "total_cost_usd",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "international_aid_average_usd": {
+          "name": "international_aid_average_usd",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "international_aid_recipient_count": {
+          "name": "international_aid_recipient_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ielts_minimum": {
+          "name": "ielts_minimum",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ielts_recommended": {
+          "name": "ielts_recommended",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_low": {
+          "name": "sat_low",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_high": {
+          "name": "sat_high",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_ebrw_low": {
+          "name": "sat_ebrw_low",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_ebrw_high": {
+          "name": "sat_ebrw_high",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_math_low": {
+          "name": "sat_math_low",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_math_high": {
+          "name": "sat_math_high",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "act_low": {
+          "name": "act_low",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "act_high": {
+          "name": "act_high",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "acceptance_rate": {
+          "name": "acceptance_rate",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gpa_average": {
+          "name": "gpa_average",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gpa_scale": {
+          "name": "gpa_scale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "application_deadline": {
+          "name": "application_deadline",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "financial_aid_deadline": {
+          "name": "financial_aid_deadline",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scholarship_deadline": {
+          "name": "scholarship_deadline",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "facts_detail": {
+          "name": "facts_detail",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "school_facts_cost_idx": {
+          "name": "school_facts_cost_idx",
+          "columns": [
+            {
+              "expression": "total_cost_usd",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "school_facts_acceptance_idx": {
+          "name": "school_facts_acceptance_idx",
+          "columns": [
+            {
+              "expression": "acceptance_rate",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "school_facts_deadline_idx": {
+          "name": "school_facts_deadline_idx",
+          "columns": [
+            {
+              "expression": "application_deadline",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "school_facts_unitid_schools_unitid_fk": {
+          "name": "school_facts_unitid_schools_unitid_fk",
+          "tableFrom": "school_facts",
+          "tableTo": "schools",
+          "columnsFrom": [
+            "unitid"
+          ],
+          "columnsTo": [
+            "unitid"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "acceptance_range": {
+          "name": "acceptance_range",
+          "value": "\"school_facts\".\"acceptance_rate\" between 0 and 100"
+        },
+        "ielts_min_range": {
+          "name": "ielts_min_range",
+          "value": "\"school_facts\".\"ielts_minimum\" between 0 and 9"
+        },
+        "ielts_rec_range": {
+          "name": "ielts_rec_range",
+          "value": "\"school_facts\".\"ielts_recommended\" between 0 and 9"
+        },
+        "gpa_scale_values": {
+          "name": "gpa_scale_values",
+          "value": "\"school_facts\".\"gpa_scale\" in ('4.0','weighted','100-point','not_published')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.schools": {
+      "name": "schools",
+      "schema": "",
+      "columns": {
+        "unitid": {
+          "name": "unitid",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "school_name": {
+          "name": "school_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "institution_type": {
+          "name": "institution_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ranking_rank": {
+          "name": "ranking_rank",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ranking_list_position": {
+          "name": "ranking_list_position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grade": {
+          "name": "grade",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gpa": {
+          "name": "gpa",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ielts": {
+          "name": "ielts",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_total": {
+          "name": "sat_total",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_ebrw": {
+          "name": "sat_ebrw",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sat_math": {
+          "name": "sat_math",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "act": {
+          "name": "act",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "budget_usd_per_year": {
+          "name": "budget_usd_per_year",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "needs_aid": {
+          "name": "needs_aid",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "target_term": {
+          "name": "target_term",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_email_unique": {
+          "name": "users_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

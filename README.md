@@ -282,9 +282,7 @@ collegeappbuddy/
 - Node.js 24
 - npm
 - Git
-
-Additional infrastructure requirements will be documented as
-database and background processing components are introduced.
+- Docker with Compose for local PostgreSQL
 
 ### 1. Clone the Repository
 
@@ -330,11 +328,16 @@ Copy-Item backend/.env.example backend/.env
 
 ### Backend Environment Variables
 
-| Variable       | Description             | Default                 |
-| -------------- | ----------------------- | ----------------------- |
-| `NODE_ENV`     | Application environment | `development`           |
-| `PORT`         | Backend server port     | `3000`                  |
-| `FRONTEND_URL` | Allowed frontend origin | `http://localhost:5173` |
+| Variable       | Description               | Default                 |
+| -------------- | ------------------------- | ----------------------- |
+| `NODE_ENV`     | Application environment   | `development`           |
+| `PORT`         | Backend server port       | `3000`                  |
+| `FRONTEND_URL` | Allowed frontend origin   | `http://localhost:5173` |
+| `DATABASE_URL` | PostgreSQL connection URL | Required                |
+
+Follow the [PostgreSQL setup guide](./docs/database/postgresql-setup.md)
+to start the database on port 5434, configure credentials, and apply migrations
+before starting the backend.
 
 Keep local environment files and credentials out of version control.
 
