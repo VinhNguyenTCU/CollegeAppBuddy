@@ -3,8 +3,9 @@
 A Vietnamese-first college application planning and tracking platform
 for students applying to U.S. universities and their families.
 
-> **Early development** — The React frontend and NestJS backend are starter
-> applications. The features and architecture below describe the planned product.
+> **Early development** — The backend supports registration, login, logout,
+> and authenticated profile reads under `/api/v1`. The frontend is a starter
+> application. The remaining product features are planned.
 
 ## Table of Contents
 

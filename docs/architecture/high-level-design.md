@@ -5,8 +5,8 @@
 CollegeAppBuddy is designed as a React web application backed by a single
 NestJS modular monolith. The browser calls the [HTTP/JSON API](../api/api-design.md)
 under `/api/v1`. Backend modules share [PostgreSQL](../database/database-design.md)
-through Drizzle ORM. The diagram shows the target architecture. The current
-frontend and backend are starter applications.
+through Drizzle ORM. The diagram shows the target architecture. The backend
+stores sessions in PostgreSQL and protects routes by default.
 
 ```mermaid
 flowchart LR
