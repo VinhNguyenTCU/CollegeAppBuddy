@@ -11,7 +11,7 @@
 
 ```mermaid
 erDiagram
-    schools ||--o{ school_facts : "unitid"
+    schools ||--|| school_facts : "unitid"
     users ||--o{ saved_schools : "user_id"
     schools ||--o{ saved_schools : "unitid"
     users ||--o{ plan_tasks : "user_id"
@@ -38,8 +38,8 @@ erDiagram
         int sat_ebrw_high
         int sat_math_low
         int sat_math_high
-        int act_low
-        int act_high
+        numeric act_low
+        numeric act_high
         numeric acceptance_rate
         numeric gpa_average
         text gpa_scale
@@ -53,8 +53,8 @@ erDiagram
         text email UK
         text password_hash
         int grade
-        numeric gpa
-        numeric ielts
+        numeric gpa_10
+        text gpa_scale        numeric ielts
         int sat_total
         int sat_ebrw
         int sat_math
@@ -98,7 +98,7 @@ Wide columns (nullable; NULL = not published): `total_cost_usd`, `international_
 `facts_detail` JSONB: per fact type — `value_text`, `source_url`, `source_section`, `data_year`, `notes`, `conditions`, `applicable_term`, `applicant_group`, `extraction_method`, `checked_at`, `status`. Includes the text facts: aid policy, merit policy, IELTS waiver, test policy, special conditions, GPA distribution bands.
 
 ### users
-One account, one profile. `id` UUID primary key, `email` unique constraint, `password_hash`. Nullable profile columns (filled in gradually): `grade`, `gpa`, `ielts`, `sat_total`, `sat_ebrw`, `sat_math`, `act`, `budget_usd_per_year`, `needs_aid`, `target_term`. `created_at`, `updated_at`.
+One account, one profile. `id` UUID primary key, `email` unique constraint, `password_hash`. Nullable profile columns (filled in gradually): `grade`, `gpa_10`, `gpa_scale`, `ielts`, `sat_total`, `sat_ebrw`, `sat_math`, `act`, `budget_usd_per_year`, `needs_aid`, `target_term`. `created_at`, `updated_at`.
 
 ### saved_schools
 Many-to-many junction table between `users` and `schools`. Composite primary key (`user_id`, `unitid`). `status` (considering / applying / submitted), `note`, `created_at`.
@@ -111,6 +111,10 @@ Monthly plan + deadline tracker. `id` UUID primary key, foreign key `user_id`, n
 - Indexes: `school_facts(total_cost_usd)`, `school_facts(acceptance_rate)`, `school_facts(application_deadline)`.
 - Check constraints: `acceptance_rate` 0–100; `ielts_minimum`/`ielts_recommended` 0–9; `gpa_scale` ∈ {`4.0`, `weighted`, `100-point`, `not_published`}; `saved_schools.status`, `plan_tasks.status`, `plan_tasks.source` per agreed enums.
 - Foreign keys: `school_facts.unitid` → `schools.unitid`; `saved_schools.user_id` → `users.id` ON DELETE CASCADE; `saved_schools.unitid` → `schools.unitid`; `plan_tasks.user_id` → `users.id` ON DELETE CASCADE; `plan_tasks.unitid` → `schools.unitid` ON DELETE SET NULL.
+
+## GPA conversion
+
+Vietnamese students report GPA on the 10-point scale; `users.gpa_10` stores the original value and `users.gpa_scale` its scale (`10` default, `4.0` for international-school students). There is no official conversion standard. The gap engine converts 10-point GPA to the 4.0 scale by linear interpolation within the Ministry of Education bands (Circular 08/2021): 8.5–10.0 → 3.7–4.0; 7.0–8.4 → 3.0–3.6; 5.5–6.9 → 2.0–2.9; 4.0–5.4 → 1.0–1.9; below 4.0 → 0. The UI labels converted GPA as a reference estimate; US schools read the original transcript.
 
 ## Ingest notes
 
