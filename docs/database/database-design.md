@@ -12,11 +12,19 @@
 ```mermaid
 erDiagram
     schools ||--o| school_facts : "unitid"
+    users ||--o{ sessions : "user_id"
     users ||--o{ saved_schools : "user_id"
     schools ||--o{ saved_schools : "unitid"
     users ||--o{ plan_tasks : "user_id"
     schools |o--o{ plan_tasks : "unitid (nullable)"
 
+    sessions {
+        text id PK
+        uuid user_id FK
+        timestamptz created_at
+        timestamptz last_active_at
+        timestamptz expires_at
+    }
     schools {
         int unitid PK
         text school_name
@@ -86,6 +94,12 @@ erDiagram
 ```
 
 ## Tables
+
+### sessions
+
+Each browser session belongs to one account. The primary key is the digest
+of the opaque cookie token. The database indexes `user_id` and `expires_at`.
+Logout deletes the current session. Deleting an account cascades to its sessions.
 
 ### schools
 

@@ -77,6 +77,7 @@ running database unchanged.
 | `schools`       | Identifies each institution by IPEDS UNITID.                                                                                                         |
 | `users`         | Stores one shared family login and one student profile. Email is unique and profile fields are optional.                                             |
 | `school_facts`  | Uses UNITID as both primary and foreign key, allowing at most one facts row per school. Cost, acceptance rate, and application deadline are indexed. |
+| `sessions`      | Stores token digests, account IDs, and timestamps for browser sessions.                                                                              |
 | `saved_schools` | The composite key prevents an account from saving the same school twice.                                                                             |
 | `plan_tasks`    | Each task belongs to an account and may reference a school. Deleting that school clears the task's school reference.                                 |
 
@@ -88,17 +89,8 @@ when creating tasks.
 
 ## 5. Generate and apply migrations
 
-**On a fresh checkout with committed migrations**, skip generation and apply
-the existing migrations. **If creating the first migration**, run the following
-once and review the SQL before applying it.
-
-```powershell
-npm.cmd exec -w backend -- drizzle-kit generate --name=initial
-Get-ChildItem backend/drizzle -Filter *.sql | Get-Content
-```
-
-Expect five tables, five foreign keys, seven check constraints, and three
-explicit indexes. Apply pending migrations to the configured database.
+Apply the committed migrations, including `0001_auth_sessions.sql`, before
+using authentication. This also works on a fresh checkout.
 
 ```powershell
 npm.cmd exec -w backend -- drizzle-kit migrate
@@ -124,7 +116,7 @@ At the psql prompt, list the tables and inspect their keys and indexes.
 \q
 ```
 
-Expect all five tables from Step 4. Run `npm run test:e2e -w backend` from
+Expect all six tables from Step 4. Run `npm run test:e2e -w backend` from
 the repository root to verify NestJS can query the migrated school catalog.
 The backend end-to-end tests require a running, migrated PostgreSQL database.
 The initial migration creates empty tables.
