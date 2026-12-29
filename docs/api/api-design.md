@@ -9,6 +9,16 @@
 
 Session cookie set on login/register, cleared on logout. All endpoints except `POST /auth/register` and `POST /auth/login` require a valid session; otherwise `401`.
 
+Use `credentials: 'include'` on browser requests from the configured `FRONTEND_URL`.
+The HttpOnly, SameSite=Lax cookie requires HTTPS outside development and test.
+Sessions expire after one idle day or seven days total. Signing in replaces
+the current browser session. Other devices can stay signed in.
+
+Email addresses are trimmed and lowercased. Registration accepts passwords
+of 8–128 characters. Login and registration each allow 10 attempts per IP
+per minute per API instance. Additional attempts return `429`. Untrusted
+cross-origin writes return `403`.
+
 ### POST /auth/register
 
 Request: `{ "email": "string", "password": "string" }`
