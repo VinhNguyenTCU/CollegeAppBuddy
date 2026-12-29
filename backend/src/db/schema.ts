@@ -47,6 +47,24 @@ export const users = pgTable('users', {
     .$onUpdate(() => new Date()),
 });
 
+export const sessions = pgTable(
+  'sessions',
+  {
+    // Nest supplies the token digest. The raw token stays in the HttpOnly cookie.
+    id: text('id').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    lastActiveAt: timestamp('last_active_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('sessions_user_idx').on(t.userId),
+    index('sessions_expiry_idx').on(t.expiresAt),
+  ],
+);
+
 export const schoolFacts = pgTable(
   'school_facts',
   {
